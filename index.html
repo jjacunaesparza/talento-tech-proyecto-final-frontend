@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <script defer src="./js/script.js"></script>
+        <link rel="stylesheet" href="./css/style.css">
+        <link rel="icon" type="image/x-icon" href="./assets/img/favicon.svg">
+        
+        <title>Celtic Store</title>
+    </head>
+
+<body>
+    <header>
+        <a href="./index.html#">
+            <img class="logo-1" src="./assets/img/lyre.svg" alt="Logo principal" loading="lazy">
+        </a>
+
+        <nav class="menu">
+            <ul class="menu-principal">
+                <li><a href="./">Inicio</a></li>
+
+                <li><a href="#catalogo">Productos</a></li>
+
+                <li><a href="#review">Reseña</a></li>
+
+                <li><a href="#contact">Contacto</a></li>
+
+                <li class="shopping-cart">
+                    <a href="./pages/shopping-cart.html">
+                        <img class="logo-2" src="./assets/img/trolley.svg" alt="Logo carrito de compras" loading="lazy">
+                        <div class="count">0</div>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main class="container-main">
+        <div class="description">
+            <h1>Celtic Store</h1>
+            <p>Un sitio web para compras con estilo irlandés</p>
+        </div>
+    </main>
+
+
+    <div class="container-product">
+        <h2 id="catalogo">Nuestro Catálogo</h2>
+
+        <h3>Descripción de Productos</h3>
+
+        <section id="product-container">
+
+        </section>
+    </div>
+
+    <section id="review" class="container-review">
+        <h2>Opiniones de nuestros Clientes</h2>
+
+        <div class="review-grid">
+            <article class="review-card">
+                <p>Compré un colgante con un trisquel y la calidad de los detalles superó mis expectativas.<br>
+                    Llegó muy bien protegido y en tiempo récord.</p>
+                <span>Aisling O'Connor, Dublin</span>
+            </article>
+
+            <article class="review-card">
+                <p>Un catálogo único difícil de encontrar en otro lado.<br>
+                    Pedí una jarra artesanal y un libro de mitología; la atención y el empaque fueron impecables.</p>
+                <span>Breogán Vázquez, A Coruña</span>
+            </article>
+
+            <article class="review-card">
+                <p>Excelente experiencia de compra de principio a fin.<br>
+                    Se nota el esmero en la selección de cada producto, definitivamente volveré a pedir.</p>
+                <span>Callum MacLeod, Edimburgh</span>
+            </article>
+
+            <article class="review-card">
+                <p>Pedí un broche celta para regalar y quedé maravillada con el trabajo artesanal.<br>
+                    El envío llegó antes de lo esperado y con una presentación impecable.</p>
+                <span>Rhiannon Davies, Cardiff</span>
+            </article>
+
+            <article class="review-card">
+                <p>Se nota la pasión por la cultura celta en cada pieza de la tienda.<br>
+                    Compré un anillo con nudos eternos y la terminación es de primera.</p>
+                <span>Yannick Le Goff, Rennes</span>
+            </article>
+
+            <article class="review-card">
+                <p>Tienda súper recomendable.<br>
+                    Tuve una consulta sobre los talles antes de comprar, me respondieron al instante y el pedido llegó perfecto.</p>
+                <span>Kieran Quayle, Douglas</span>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact" class="container-contact">
+        <h2>Contactanos</h2>
+
+        <form class="contact-form">
+            <fieldset>
+                <legend>Formulario de Contacto</legend>
+
+                <div>
+                    <label for="name">Nombre:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div>
+                    <label for="message">Mensaje:</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+                <button type="submit">Enviar</button>
+            </fieldset>
+        </form>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2026 Celtic Store. Todos los derechos reservados.</p>
+        <p>Alumno - Talento Tech</p>
+    </footer>
+</body>
+</html>

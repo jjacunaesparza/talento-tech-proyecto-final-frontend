@@ -1,0 +1,364 @@
+@import url(https://fonts.googleapis.com/css2?family=MedievalSharp&family=Uncial+Antiqua&display=swap);
+
+* {
+    box-sizing: border-box;  /* Asegura que el padding y el borde se incluyan en el ancho y alto total de los elementos */
+    margin: 0;  /* Elimina el margen por defecto de todos los elementos */
+    padding: 0;  /* Elimina el padding por defecto de todos los elementos */
+}
+
+:root {
+    /* Backgrounds */
+    --bg-primary: radial-gradient(circle at top left, #1e4637 0%, #112922 50%, #171c26 100%); /* Gradiente principal */
+    --bg-header: #08120e;   /* Verde bosque muy oscuro, casi negro, para dar peso visual arriba */
+    --bg-nav: #0f261d;      /* Verde musgo profundo para barra de navegación y footer */
+    --bg-active: #235340;   /* Verde esmeralda medio para resaltar la pestaña activa */
+
+    /* Texto */
+    --text-primary: #e8e2d5; /* Blanco pergamino cálido para lectura cómoda */
+    --text-accent: #c8a96e;  /* Dorado antiguo (ideal para h1/h2 con Uncial Antiqua) */
+    --text-dark: #0b1914;    /* Verde casi negro (útil para texto sobre botones dorados claros) */
+
+    /* UI */
+    --accent-color: #3a7d62; /* Verde trébol/esmeralda vibrante para enlaces y botones */
+    --border-accent: rgba(200, 169, 110, 0.45); /* Borde dorado sutil y translúcido */
+
+    /* Tipografia */
+    --font-family-text: 'MedievalSharp', serif;
+    --font-family-headers: 'Uncial Antiqua', serif;
+}
+
+html {
+    font-family: var(--font-family-text);
+    font-size: 16px;
+}
+
+body {
+    display: grid;
+    background: var(--bg-primary);
+    font-family: var(--font-family-text);
+}
+
+header {
+    background-color: var(--bg-header);
+    color: var(--text-primary);
+    font-family: var(--font-family-headers);
+    padding: 1rem 1rem;  /* Espaciado interno del encabezado */
+    border-bottom: 0.2rem solid var(--border-accent);  /* Línea inferior del encabezado*/
+    display: flex;  /* Utiliza flexbox para el diseño del encabezado */
+    align-items: center;  /* Alinea verticalmente los elementos del encabezado */
+    gap: 1.5rem;  /* Espacio entre los elementos del encabezado */
+}
+
+header > a:first-child {  /* Selector de hijo directo */
+    margin-right: auto;
+}
+
+.logo-1 {
+    width: 4rem;  /* Ajusta el tamaño del logo */
+    height: auto;  /* Mantiene la proporción del logo */
+    margin-left: 2rem;
+}
+
+.logo-2 {
+    width: 2rem;  /* Ajusta el tamaño del logo */
+    height: auto;  /* Mantiene la proporción del logo */
+}
+
+h1, h2, h3 {
+    font-family: var(--font-family-headers);
+    text-align: center;
+    color: var(--text-accent);
+}
+
+.menu {
+    .menu-principal {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+
+        li {
+            a {
+                border: 1px solid var(--color-primary);
+                padding: 0.5rem 2rem;
+                border-radius: .75rem;
+                color: var(--color-primary);
+                cursor: pointer;
+                text-decoration: none;
+                transition: transform 0.8s ease;
+            }
+
+            &:hover {
+                color: var(--color-secondary);
+                background-color: var(--color-primary);
+                border-color: var(--color-secondary);
+                transform: scale(1.1);
+            }
+        }
+         
+        .shopping-cart a {
+            padding: 0.5rem;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            border: 1px solid var(--color-secondary);
+            position: relative;
+
+            .count {
+                color: var(--color-secondary);
+                position: absolute;
+                background-color: var(--color-secondary);
+                border-radius: 50%;
+                padding: 0 5px;
+            }
+        }
+    }
+}
+
+
+.container-main {
+    height: 550px;
+    width: 100%;
+
+    background-image: url("../assets/img/paisaje.jpg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;  /* Al cambiar a columna, los elementos se apilan verticalmente y cambia la orientacion de justify-content y align-items*/
+    justify-content: flex-start;  /* Valor por defecto, se agrega para que quede visible */
+    align-items: flex-end;  /* Alinea elementos al lado derecho del contenedor */
+    padding-right: 3rem;
+
+    h1 {
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.9);
+    }
+
+    p {
+        color: var(--text-dark);
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+        letter-spacing: 0.25rem;
+    }
+}
+
+.container-product {
+    width: 100%;
+    text-align: center;
+    background-color: var(--bg-primary);
+    padding-top: 1rem;
+}
+
+.product-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 1.5rem;
+}
+
+.description {
+    padding: 1rem;
+}
+
+.product-card {
+    border: 1px solid;
+    border-radius: 10px;
+    width: 300px;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    transition: 0.3s ease transform, 0.3s ease box-shadow;
+}
+
+.product-img {
+    object-fit: cover;
+    width: 100%;
+}
+
+.product-content {
+    text-align: left;
+    padding: 0.5rem 1rem 1rem;
+}
+
+.product-category {
+    background-color: orange;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: .25rem .5rem;
+    border-radius: 0.5rem;
+}
+
+.product-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.product-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.7;
+}
+
+.product-button {
+    font-size: 16px;
+    line-height: 16px;
+    padding: 6px;
+    border-radius: 10px;
+    font-family: var(--font-family-text);
+    background: var(--accent-color);
+    box-shadow: rgb(0, 0, 0) 5px 5px 15px 5px;
+    border: var(--border-accent);
+    display: inline-block;
+    cursor: pointer;
+    /*
+    .product-button:hover {
+    background: #1C6EA4;
+    }
+    
+    .product-button:active {
+    background: #144E75;
+    }*/
+}
+
+
+.container-review,
+.container-contact {
+   width: 100%;
+   text-align: center;
+   background-color: var(--bg-nav);
+   color: var(--text-primary);
+
+   .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px; /* Evita que las tarjetas se estiren demasiado en monitores ultra anchos */
+      margin: 0 auto;    /* Centra la grilla */
+      padding: 2rem 1rem;
+
+      .review-card {
+         border: 1px solid var(--border-accent);
+         border-radius: 10px;
+         padding: 2rem 2rem 3rem;
+         position: relative;
+         background-color: var(--bg-active);
+         transition: 0.3s ease all;
+
+         p {
+            font-style: italic;
+            letter-spacing: 3px;
+         }
+
+         span {
+            position: absolute;
+            bottom: 1rem;
+            left: 2.5rem;
+         }
+      }
+
+      .review-card:hover {
+         transform: translateY(-10px);
+         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+   }
+}
+
+
+footer {
+   width: 100%;
+   text-align: center;
+   background-color: var(--bg-header);
+   color: var(--text-primary);
+   padding: 1rem 0 1rem 0;
+   border-top: 0.2rem solid var(--border-accent);  /* Línea superior del footer */
+}
+
+.container-review {
+    padding-top: 1rem;
+}
+
+
+.container-contact {
+   padding: 3rem 1rem;
+
+   .contact-form {
+      max-width: 600px;
+      margin: 2rem auto 0;
+      text-align: left;
+
+      fieldset {
+         border: 1px solid var(--border-accent);
+         border-radius: 10px;
+         padding: 2rem;
+         display: flex;
+         flex-direction: column;
+         gap: 1.5rem; /* Separa cada campo y el botón entre sí */
+      }
+
+      legend {
+         font-family: 'Uncial Antiqua', system-ui;
+         color: var(--text-accent);
+         padding: 0 0.75rem;
+         font-size: 1.2rem;
+      }
+
+      div {
+         display: flex;
+         flex-direction: column;
+         gap: 0.5rem; /* Separa el label de su input */
+      }
+
+      label {
+         color: var(--text-accent);
+         font-weight: bold;
+      }
+
+      input,
+      textarea {
+         width: 100%;
+         padding: 0.75rem 1rem;
+         border-radius: 6px;
+         border: 1px solid var(--border-accent);
+         background-color: var(--bg-header);
+         color: var(--text-primary);
+         font-family: inherit; /* Hereda MedievalSharp */
+         font-size: 1rem;
+         transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+         outline: none;
+         border-color: var(--text-accent);
+         box-shadow: 0 0 8px rgba(200, 169, 110, 0.35);
+      }
+
+      textarea {
+         resize: vertical; /* Evita que el usuario rompa el ancho al estirar */
+      }
+
+      button[type="submit"] {
+         align-self: center;
+         padding: 0.8rem 2.5rem;
+         border: 1px solid var(--border-accent);
+         border-radius: 25px;
+         background-color: var(--accent-color);
+         color: var(--text-primary);
+         font-family: 'Uncial Antiqua', system-ui;
+         font-size: 1.1rem;
+         letter-spacing: 1px;
+         cursor: pointer;
+         transition: background-color 0.3s ease, transform 0.2s ease;
+      }
+
+      button[type="submit"]:hover {
+         background-color: var(--bg-active);
+         transform: translateY(-2px);
+      }
+   }
+}
