@@ -23,8 +23,8 @@
     --border-accent: rgba(200, 169, 110, 0.45); /* Borde dorado sutil y translúcido */
 
     /* Tipografia */
-    --font-family-text: 'MedievalSharp', serif;
-    --font-family-headers: 'Uncial Antiqua', serif;
+    --font-family-text: 'MedievalSharp', serif; /* Texto principal */
+    --font-family-headers: 'Uncial Antiqua', serif; /* Títulos */
 }
 
 html {
@@ -49,20 +49,40 @@ header {
     gap: 1.5rem;  /* Espacio entre los elementos del encabezado */
 }
 
-header > a:first-child {  /* Selector de hijo directo */
-    margin-right: auto;
+.logos {
+    display: flex;  /* Coloca los logos en fila */
+    align-items: center;  /* Los alinea verticalmente */
+    gap: 2rem;  /* Espacio entre el logo 1 y el logo 3 */
+    margin-right: auto;  /* Empuja el menú a la derecha  */
 }
 
 .logo-1 {
-    width: 4rem;  /* Ajusta el tamaño del logo */
+    width: 4rem;  /* Ajusta el tamaño del logo del arpa*/
     height: auto;  /* Mantiene la proporción del logo */
     margin-left: 2rem;
 }
 
 .logo-2 {
-    width: 2rem;  /* Ajusta el tamaño del logo */
+    width: 2rem;  /* Ajusta el tamaño del logo del carrito*/
     height: auto;  /* Mantiene la proporción del logo */
 }
+
+.logo-3 {
+    width: 2rem;  /* Ajusta el tamaño del logo de musica*/
+    height: auto;  /* Mantiene la proporción del logo */
+}
+
+.btn-audio {
+    background: transparent;  /* Cambiar las caracteristicas default del "button" */
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 
 h1, h2, h3 {
     font-family: var(--font-family-headers);
@@ -142,89 +162,7 @@ h1, h2, h3 {
     }
 }
 
-.container-product {
-    width: 100%;
-    text-align: center;
-    background-color: var(--bg-primary);
-    padding-top: 1rem;
-}
-
-.product-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 2rem;
-    padding: 1.5rem;
-}
-
-.description {
-    padding: 1rem;
-}
-
-.product-card {
-    border: 1px solid;
-    border-radius: 10px;
-    width: 300px;
-    overflow: hidden;
-    background-color: var(--bg-primary);
-    transition: 0.3s ease transform, 0.3s ease box-shadow;
-}
-
-.product-img {
-    object-fit: cover;
-    width: 100%;
-}
-
-.product-content {
-    text-align: left;
-    padding: 0.5rem 1rem 1rem;
-}
-
-.product-category {
-    background-color: orange;
-    font-weight: bold;
-    letter-spacing: 2px;
-    padding: .25rem .5rem;
-    border-radius: 0.5rem;
-}
-
-.product-title {
-    font-size: 1.25rem;
-    font-weight: bold;
-    margin-top: 0.5rem;
-}
-
-.product-description {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: 1.7;
-}
-
-.product-button {
-    font-size: 16px;
-    line-height: 16px;
-    padding: 6px;
-    border-radius: 10px;
-    font-family: var(--font-family-text);
-    background: var(--accent-color);
-    box-shadow: rgb(0, 0, 0) 5px 5px 15px 5px;
-    border: var(--border-accent);
-    display: inline-block;
-    cursor: pointer;
-    /*
-    .product-button:hover {
-    background: #1C6EA4;
-    }
-    
-    .product-button:active {
-    background: #144E75;
-    }*/
-}
-
+/**********************************************************************************************************************************/
 
 .container-review,
 .container-contact {
@@ -282,6 +220,7 @@ footer {
     padding-top: 1rem;
 }
 
+/**********************************************************************************************************************************/
 
 .container-contact {
    padding: 3rem 1rem;
@@ -349,7 +288,7 @@ footer {
          border-radius: 25px;
          background-color: var(--accent-color);
          color: var(--text-primary);
-         font-family: 'Uncial Antiqua', system-ui;
+         font-family: var(--font-family-text);
          font-size: 1.1rem;
          letter-spacing: 1px;
          cursor: pointer;
@@ -361,4 +300,13 @@ footer {
          transform: translateY(-2px);
       }
    }
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .product-container { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .product-container { grid-template-columns: 1fr; }
 }

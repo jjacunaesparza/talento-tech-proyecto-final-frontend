@@ -4,18 +4,45 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <script defer src="./js/script.js"></script>
+        <script defer src="./js/carrito.js"></script>
+        <script defer src="./js/elegir-producto.js"></script>
+        <script defer src="./js/musica.js"></script>
+
         <link rel="stylesheet" href="./css/style.css">
+        <link rel="stylesheet" href="./css/product-cards.css">
+        <link rel="stylesheet" href="./css/cart.css">
         <link rel="icon" type="image/x-icon" href="./assets/img/favicon.svg">
         
         <title>Celtic Store</title>
     </head>
 
+<aside id="cart-overlay" class="cart-overlay">
+    <div class="cart-header">
+        <h3>Tu Carrito</h3>
+        <button id="close-cart" class="close-cart" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div id="cart-items" class="cart-items">  <!-- Los artículos se insertan dinámicamente desde JS -->
+    </div>
+
+    <div class="cart-footer">
+        <p class="cart-total">Total: <span id="cart-total-price">$0.00</span></p>
+        <button id="clear-cart" class="clear-cart-btn">Vaciar Carrito</button>
+    </div>
+</aside>
+
 <body>
     <header>
-        <a href="./index.html#">
-            <img class="logo-1" src="./assets/img/lyre.svg" alt="Logo principal" loading="lazy">
-        </a>
+        <div class="logos">
+            <a href="./index.html#">
+                <img class="logo-1" src="./assets/img/lyre.svg" alt="Logo principal" loading="lazy">
+            </a>
+
+            <button class="btn-audio">
+                <img class="logo-3" src="./assets/img/music.svg" alt="Musica de fondo" loading="lazy">
+            </button>
+            <audio id="player"></audio>  <!-- Musica agradable de fondo  -->
+        </div>
 
         <nav class="menu">
             <ul class="menu-principal">
@@ -51,11 +78,12 @@
 
         <h3>Descripción de Productos</h3>
 
-        <section id="product-container">
+        <section id="product-container" class="product-container"></section>
 
-        </section>
+        <button id="load-more" class="product-button">Mostrar más productos</button>
     </div>
-
+    
+    
     <section id="review" class="container-review">
         <h2>Opiniones de nuestros Clientes</h2>
 
@@ -127,7 +155,7 @@
 
     <footer>
         <p>&copy; 2026 Celtic Store. Todos los derechos reservados.</p>
-        <p>Alumno - Talento Tech</p>
+        <p><em>Juan J. Acuña-Esparza | Talento Tech</em></p>
     </footer>
 </body>
 </html>

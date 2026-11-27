@@ -1,0 +1,89 @@
+.container-product {
+    width: 100%;
+    text-align: center;
+    background-color: var(--bg-primary);
+    padding-top: 1rem;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.description {
+    padding: 1rem;
+}
+
+.product-img {
+    width: 100%;
+    height: 220px;          /* altura uniforme para que las filas queden parejas */
+    object-fit: contain;    /* "cover" recorta las imágenes de fakestoreapi */
+}
+
+#load-more {
+    margin: 1rem 0 2rem;
+    padding: 10px 20px;
+}
+
+.product-card {
+    border: 0.2rem solid;
+    border-radius: 10px;
+    border-color: var(--border-accent);
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(80, 200, 120, 0.35);
+}
+
+.product-content {
+    text-align: left;
+    padding: 0.5rem 1rem 1rem;
+}
+
+.product-title {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.product-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.7;
+}
+
+.product-button {
+    font-size: 16px;
+    line-height: 16px;
+    padding: 6px;
+    border-radius: 10px;
+    font-family: var(--font-family-text);
+    background: var(--accent-color);
+    color: var(--text-primary);
+    box-shadow: rgb(0, 0, 0) 5px 5px 15px 5px;
+    border: var(--border-accent);
+    display: inline-block;
+    cursor: pointer;
+}
+
+.product-footer {
+    text-align: center;
+}
+
+.product-price {
+    margin: 0.75rem 0;
+    color: var(--text-primary);
+}
