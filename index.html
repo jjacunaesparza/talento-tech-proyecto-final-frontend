@@ -7,6 +7,7 @@
         <script defer src="./js/carrito.js"></script>
         <script defer src="./js/elegir-producto.js"></script>
         <script defer src="./js/musica.js"></script>
+        <script defer src="./js/hamburguesa.js"></script>
 
         <link rel="stylesheet" href="./css/style.css">
         <link rel="stylesheet" href="./css/product-cards.css">
@@ -41,13 +42,20 @@
                 <img class="logo-1" src="./assets/img/lyre.svg" alt="Logo principal" loading="lazy">
             </a>
 
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menu" aria-expanded="false" aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
             <button class="btn-audio">
                 <img class="logo-3" src="./assets/img/music.svg" alt="Musica de fondo" loading="lazy">
             </button>
             <audio id="player"></audio>  <!-- Musica agradable de fondo  -->
         </div>
 
-        <nav class="menu">
+        <nav class="menu" id="main-menu">
             <ul class="menu-principal">
                 <li><a href="./">Inicio</a></li>
 

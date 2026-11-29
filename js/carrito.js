@@ -10,16 +10,16 @@ const cartTotalPrice = document.getElementById("cart-total-price");
 const clearCartBtn = document.getElementById("clear-cart");
 
 const renderCartOverlay = () => {
-    cartItemsContainer.innerHTML = "";
+    cartItemsContainer.innerHTML = "";  // Limpia el contenedor de productos del carrito antes de renderizar los productos actuales
     let totalGeneral = 0;
 
-    if (articles.length === 0) {
+    if (articles.length === 0) {  // Muestra un mensaje si el carrito está vacío
         cartItemsContainer.innerHTML = "<p>El carrito está vacío.</p>";
         cartTotalPrice.textContent = "$0.00";
         return;
     }
 
-    articles.forEach(item => {
+    articles.forEach(item => {  // Itera sobre los productos en el carrito y calcula el subtotal y total general
         const subtotal = item.price * item.count;
         totalGeneral += subtotal;
 
@@ -38,22 +38,22 @@ const renderCartOverlay = () => {
 
 // Abrir overlay al hacer clic en el ícono del carrito
 cartLink.addEventListener("click", (e) => {
-    e.preventDefault(); // Evita navegar a ./pages/shopping-cart.html
+    e.preventDefault();  // Evita navegar a ./pages/shopping-cart.html
     renderCartOverlay();
     cartOverlay.classList.add("open");
 });
 
 // Cerrar overlay con el botón X
-closeCartBtn.addEventListener("click", () => {
+closeCartBtn.addEventListener("click", () => {  // Cierra el overlay y actualiza la visualización del carrito
     cartOverlay.classList.remove("open");
 });
 
 // Botón para vaciar el carrito
-clearCartBtn.addEventListener("click", () => {
+clearCartBtn.addEventListener("click", () => {  // Vacía el carrito y actualiza localStorage y la visualización
     articles.length = 0;
     countP = 0;
     localStorage.setItem("productCount", JSON.stringify(countP));
     localStorage.setItem("shoppingCart", JSON.stringify(articles));
-    updateCount();
-    renderCartOverlay();
+    updateCount();  // Actualiza el contador del carrito en la interfaz
+    renderCartOverlay();  // Actualiza la visualización del carrito después de vaciarlo
 });

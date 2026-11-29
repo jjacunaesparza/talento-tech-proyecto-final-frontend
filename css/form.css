@@ -29,7 +29,7 @@
 
         div {
             display: flex;
-            flex-direction: column;
+            flex-direction: column;  /* Agrupa el label y su input/textarea en una columna */
             gap: 0.5rem;  /* Separa el label de su input */
         }
 
@@ -48,12 +48,12 @@
             color: var(--text-primary);
             font-family: inherit;  /* Hereda MedievalSharp */
             font-size: 1rem;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;  /* Transición suave para cambios de borde y sombra al enfocar el campo */
         }
 
         input:focus,
         textarea:focus {
-            outline: none;
+            outline: none;  /* Elimina el borde azul predeterminado al enfocar el campo */
             border-color: var(--text-accent);
             box-shadow: 0 0 8px rgba(200, 169, 110, 0.35);
         }
@@ -71,14 +71,14 @@
             color: var(--text-primary);
             font-family: var(--font-family-text);
             font-size: 1.1rem;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+            letter-spacing: 1px;  /* Agrega un poco de espacio entre las letras para mejorar la legibilidad */
+            cursor: pointer;  /* Cambia el cursor al pasar sobre el botón para indicar que es interactivo */
+            transition: background-color 0.3s ease, transform 0.2s ease;  /* Transición suave para el efecto de hover */
         }
 
         button[type="submit"]:hover {
             background-color: var(--bg-active);
-            transform: translateY(-2px);
+            transform: translateY(-2px);  /* Eleva ligeramente el botón al pasar el mouse para dar un efecto de profundidad */
         }
     }
 }

@@ -63,22 +63,28 @@ header {
     align-items: center;  /* Los alinea verticalmente */
     gap: 2rem;  /* Espacio entre el logo 1 y el logo 3 */
     margin-right: auto;  /* Empuja el menú a la derecha  */
+    flex-shrink: 0;  /* Evita que los logos se reduzcan en pantallas pequeñas */
 }
 
 .logo-1 {
     width: 4rem;  /* Ajusta el tamaño del logo del arpa*/
     height: auto;  /* Mantiene la proporción del logo */
     margin-left: 2rem;
+    flex-shrink: 0;  /* Evita que el logo se reduzca en pantallas pequeñas */
 }
 
 .logo-2 {
     width: 2rem;  /* Ajusta el tamaño del logo del carrito*/
     height: auto;  /* Mantiene la proporción del logo */
+    flex-shrink: 0;  /* Evita que el logo se reduzca en pantallas pequeñas */
+    min-width: 2rem;  /* Asegura que el logo no se reduzca demasiado en pantallas pequeñas */
 }
 
 .logo-3 {
     width: 2rem;  /* Ajusta el tamaño del logo de musica*/
     height: auto;  /* Mantiene la proporción del logo */
+    flex-shrink: 0;  /* Evita que el logo se reduzca en pantallas pequeñas */
+    min-width: 2rem;  /* Asegura que el logo no se reduzca demasiado en pantallas pequeñas */
 }
 
 .btn-audio {
@@ -87,27 +93,29 @@ header {
     padding: 0;
     cursor: pointer;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex;  /* Utiliza flexbox para centrar el contenido del botón */
+    align-items: center;  /* Centra verticalmente el contenido del botón */
+    justify-content: center;  /* Centra horizontalmente el contenido del botón */
 }
 
 
 h1 {
-    font-size: clamp(1.6rem, 6vw, 2.5rem);
+    font-size: clamp(1.6rem, 6vw, 2.5rem);  /* Ajusta el tamaño del h1 entre 1.6rem y 2.5rem según el ancho de la ventana */
 }
 
 h1, h2, h3 {
     font-family: var(--font-family-headers);
-    text-align: center;
+    text-align: center;  
     color: var(--text-accent);
 }
 
 .menu {
+    flex-shrink: 0;  /* Evita que el menú se reduzca en pantallas pequeñas */
     .menu-principal {
-        list-style: none;
-        display: flex;
+        list-style: none;  /* Elimina los puntos de la lista */
+        display: flex;  /* Coloca los elementos del menú en fila */
         gap: 2rem;
+        flex-shrink: 0;  /* Evita que los elementos del menú se reduzcan en pantallas pequeñas */
 
         li {
             a {
@@ -115,8 +123,8 @@ h1, h2, h3 {
                 border-radius: .75rem;
                 color: var(--text-primary);
                 cursor: pointer;
-                text-decoration: none;
-                transition: transform 0.8s ease;
+                text-decoration: none;  /* Elimina el subrayado de los enlaces */
+                transition: transform 0.8s ease;  /* Transición suave para el efecto de hover */
             }
         }
          
@@ -125,24 +133,55 @@ h1, h2, h3 {
             color: var(--text-primary);
             border-radius: 50%;
             position: relative;
+            flex-shrink: 0;  /* Evita que el ícono se reduzca en pantallas pequeñas */
 
             .count {
-                position: absolute;
-                border-radius: 50%;
+                position: absolute;  /* Posiciona el contador de productos en la esquina superior derecha del ícono del carrito */
+                border-radius: 50%;  /* Hace que el contador sea circular */
                 padding: 0 5px;
             }
         }
     }
 }
 
+.menu-toggle {
+    display: none;  /* Oculto por defecto, se mostrará en pantallas pequeñas */
+    flex-direction: column;  /* Coloca las tres barras del icono de hamburguesa en columna */
+    gap: 5px;
+    background: transparent;  /* Cambia las caracteristicas default del "button" */
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;  /* Cada barra del icono de hamburguesa es un bloque */
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-accent);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;  /* Transición suave para el efecto de hover y transformación al abrir el menú */
+}
+
+/* Animación hamburguesa → X */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);  /* Mueve la primera barra hacia abajo y la rota 45 grados */
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;  /* Oculta la segunda barra al abrir el menú */
+}
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);  /* Mueve la tercera barra hacia arriba y la rota -45 grados */
+}
+
 .container-main {
-    height: 550px;
+    height: 550px;  /* Ajusta la altura del contenedor principal para que se vea bien en pantallas grandes */
     width: 100%;
 
     background-image: url("../assets/img/paisaje.jpg");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-size: 100% 100%;  /* Ajusta la imagen de fondo para que cubra todo el contenedor */
+    background-position: center;  /* Centra la imagen de fondo */
+    background-repeat: no-repeat;  /* Evita que la imagen de fondo se repita */
 }
 
 footer {
@@ -157,33 +196,62 @@ footer {
 /**********************************************************************************************************************************/
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 930px) {
     header {
-        flex-direction: column;
-        gap: 1rem;
+        flex-wrap: wrap;  /* Permite que los elementos del encabezado se muevan a la siguiente línea si no caben en una sola fila */
+        justify-content: space-between;  /* Distribuye el espacio entre los elementos del encabezado */
     }
 
     .logos {
-        margin-right: 0;
+        margin-right: 0;  /* Elimina el margen derecho para que el menú pueda ocupar todo el ancho disponible */
         gap: 1.5rem;
     }
 
     .logo-1 {
-        margin-left: 0;
+        margin-left: 0;  /* Elimina el margen izquierdo para que el logo principal esté alineado con el borde izquierdo del encabezado */
         width: 3rem;
     }
 
-    .menu .menu-principal {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.75rem;
+    .menu-toggle {
+        display: flex;  /* Muestra el botón de menú hamburguesa en pantallas pequeñas */
     }
 
-    .menu .menu-principal li a {
-        padding: 0.4rem 1rem;
+    /* Menú oculto hasta que se abre */
+    .menu {
+        display: none;  /* Oculta el menú por defecto en pantallas pequeñas */
+        flex-basis: 100%;  /* Ocupa toda la fila, debajo de logos y botón */
+        order: 3;  /* Asegura que el menú aparezca debajo de los logos y el botón de menú */
+    }
+
+    .menu.open {
+        display: block;  /* Muestra el menú cuando se hace clic en el botón hamburguesa */
+    }
+
+    .menu .menu-principal .shopping-cart {
+        margin-bottom: 1.5rem;  /* Espacio para que el número no pise lo que viene debajo */
+    }
+
+    .menu .menu-principal .shopping-cart a .count {  /* Ajusta la posición del contador de productos en el carrito */
+        top: 100%;  /* Justo debajo del ícono */
+        left: 50%;  /* Centrado horizontalmente */
+        transform: translateX(-50%);   /* Ajusta la posición para que quede centrado */
+        margin-top: 0.25rem;  /* Pequeña separación */
+    }
+
+    .menu .menu-principal {
+        flex-direction: column;  /* Cambia la dirección de los elementos del menú a columna en pantallas pequeñas */
+        align-items: stretch;  /* Asegura que los elementos del menú ocupen todo el ancho disponible */
+        gap: 0.75rem;  /* Reduce el espacio entre los elementos del menú en pantallas pequeñas */
+        text-align: center;  /* Centra el texto de los enlaces del menú */
+        padding-top: 0.5rem;
+    }
+
+    /* Links como bloques de ancho completo (el carrito se excluye para que siga redondo) */
+    .menu .menu-principal li:not(.shopping-cart) a {
+        display: block;  /* Hace que los enlaces del menú ocupen todo el ancho disponible */
     }
 
     .container-main {
-        height: 300px;
+        height: 300px;  /* Reduce la altura del contenedor principal en pantallas pequeñas */
     }
 }

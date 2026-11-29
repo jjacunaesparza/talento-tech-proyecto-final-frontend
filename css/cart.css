@@ -19,11 +19,11 @@
     padding: 1.5rem;
     box-shadow: -8px 0 25px rgba(0, 0, 0, 0.75);
     transition: right 0.35s ease;
-    z-index: 1000;
+    z-index: 1000;  /* Asegura que el overlay esté por encima de otros elementos de la página */
 }
 
 .cart-overlay.open {
-    right: 0; /* Se desliza hacia adentro al activarse */
+    right: 0;  /* Se desliza hacia adentro al activarse */
 }
 
 .cart-header {
@@ -50,8 +50,8 @@
 }
 
 .cart-items {
-    flex: 1;
-    overflow-y: auto;
+    flex: 1;  /* Permite que la sección de items del carrito ocupe todo el espacio disponible entre el header y el footer */
+    overflow-y: auto;  /* Permite desplazarse si hay muchos productos en el carrito */
     padding: 1rem 0;
     display: flex;
     flex-direction: column;
@@ -100,7 +100,7 @@
         color: var(--text-primary);
         font-family: var(--font-family-text);
         font-size: 1rem;
-        transition: background-color 0.3s ease;
+        transition: background-color 0.3s ease;  /* Transición suave para el efecto de hover */
     }
 
     .clear-cart-btn:hover {
@@ -115,6 +115,6 @@
     .cart-overlay {
         width: 100%;
         min-width: 0;
-        right: -110%;   /* Asegura que el overlay esté completamente fuera de la pantalla en dispositivos pequeños */
+        right: -110%;  /* Asegura que el overlay esté completamente fuera de la pantalla en dispositivos pequeños */
     }
 }

@@ -11,40 +11,40 @@
 
    .review-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, 1fr);  /* Tres columnas iguales para las tarjetas de reseña */
       gap: 2rem;
       max-width: 1200px;  /* Evita que las tarjetas se estiren demasiado en monitores ultra anchos */
-      margin: 0 auto;     /* Centra la grilla */
+      margin: 0 auto;  /* Centra la grilla */
       padding: 2rem 1rem;
 
       .review-card {
          border: 1px solid var(--border-accent);
          border-radius: 10px;
          padding: 2rem 2rem 3rem;
-         position: relative;
+         position: relative;  /* Para posicionar el span de la fecha en la parte inferior de la tarjeta */
          background-color: var(--bg-active);
-         transition: 0.3s ease all;
+         transition: 0.3s ease all;  /* Transición suave para el efecto de hover */
 
          p {
-            font-style: italic;
+            font-style: italic;  /* Hace que el texto de la reseña se vea más informal y personal */
             letter-spacing: 3px;
          }
 
          span {
-            position: absolute;
+            position: absolute;  /* Posiciona la fecha en la parte inferior de la tarjeta */
             bottom: 1rem;
             left: 2.5rem;
          }
       }
 
       .review-card:hover {
-         transform: translateY(-10px);
-         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+         transform: translateY(-10px);  /* Eleva la tarjeta ligeramente al pasar el mouse para dar un efecto de profundidad */
+         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);  /* Agrega una sombra para dar un efecto de profundidad al pasar el mouse */
       }
    }
 }
 
-.container-review {
+.container-review {  /* Contenedor principal para las tarjetas de reseña */
     padding-top: 1rem;
 }
 
@@ -53,8 +53,8 @@
 /* Responsive */
 @media (max-width: 900px) {
     .container-review .review-grid {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
+        grid-template-columns: 1fr;  /* Cambia a una sola columna en pantallas más pequeñas */
+        gap: 1.25rem;  /* Reduce el espacio entre las tarjetas para que se vean mejor en pantallas pequeñas */
     }
 
     .container-review .review-grid .review-card p {
