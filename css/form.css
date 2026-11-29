@@ -1,0 +1,92 @@
+/* ------------------------------------------------------------------------------------------------------------------- */
+/* Archivo de estilos para el formulario de contacto                                                                   */
+/* ------------------------------------------------------------------------------------------------------------------- */
+
+.container-contact {
+   padding: 3rem 1rem;
+
+   .contact-form {
+        max-width: 600px;
+        margin: 2rem auto 0;
+        text-align: left;
+
+        fieldset {  /* Agrupa los campos del formulario y les da un estilo consistente */
+            min-width: 0;  /* Evita que el fieldset se estire demasiado en pantallas anchas */
+            border: 1px solid var(--border-accent);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;  /* Separa cada campo y el botón entre sí */
+        }
+
+        legend {
+            font-family: var(--font-family-headers);
+            color: var(--text-accent);
+            padding: 0 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;  /* Separa el label de su input */
+        }
+
+        label {
+            color: var(--text-accent);
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-accent);
+            background-color: var(--bg-header);
+            color: var(--text-primary);
+            font-family: inherit;  /* Hereda MedievalSharp */
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--text-accent);
+            box-shadow: 0 0 8px rgba(200, 169, 110, 0.35);
+        }
+
+        textarea {
+            resize: vertical; /* Evita que el usuario rompa el ancho al estirar */
+        }
+
+        button[type="submit"] {
+            align-self: center;
+            padding: 0.8rem 2.5rem;
+            border: 1px solid var(--border-accent);
+            border-radius: 25px;
+            background-color: var(--accent-color);
+            color: var(--text-primary);
+            font-family: var(--font-family-text);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--bg-active);
+            transform: translateY(-2px);
+        }
+    }
+}
+
+/**********************************************************************************************************************************/
+
+/* Responsive */
+@media (max-width: 600px) {
+   .container-contact { padding: 2rem 1rem; }  /* Reduce el padding en pantallas pequeñas */
+   .container-contact .contact-form fieldset { padding: 1.25rem; }  /* Reduce el padding del fieldset en pantallas pequeñas */
+}

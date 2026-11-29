@@ -1,0 +1,63 @@
+/* ------------------------------------------------------------------------------------------------------------------- */
+/* Archivo de estilos para las tarjetas de reseña                                                                      */
+/* ------------------------------------------------------------------------------------------------------------------- */
+
+.container-review,
+.container-contact {
+   width: 100%;
+   text-align: center;
+   background-color: var(--bg-nav);
+   color: var(--text-primary);
+
+   .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;  /* Evita que las tarjetas se estiren demasiado en monitores ultra anchos */
+      margin: 0 auto;     /* Centra la grilla */
+      padding: 2rem 1rem;
+
+      .review-card {
+         border: 1px solid var(--border-accent);
+         border-radius: 10px;
+         padding: 2rem 2rem 3rem;
+         position: relative;
+         background-color: var(--bg-active);
+         transition: 0.3s ease all;
+
+         p {
+            font-style: italic;
+            letter-spacing: 3px;
+         }
+
+         span {
+            position: absolute;
+            bottom: 1rem;
+            left: 2.5rem;
+         }
+      }
+
+      .review-card:hover {
+         transform: translateY(-10px);
+         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+   }
+}
+
+.container-review {
+    padding-top: 1rem;
+}
+
+/**********************************************************************************************************************************/
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container-review .review-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .container-review .review-grid .review-card p {
+        letter-spacing: 1px;  /* Ajusta el espaciado de las letras para mejorar la legibilidad en pantallas más pequeñas */
+    }
+}

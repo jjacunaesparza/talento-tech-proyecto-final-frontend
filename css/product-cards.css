@@ -1,4 +1,30 @@
-.container-product {
+/* ------------------------------------------------------------------------------------------------------------------- */
+/* Archivo de estilos para las tarjetas de cada producto individual                                                    */
+/* ------------------------------------------------------------------------------------------------------------------- */
+
+.description {
+    display: flex;
+    flex-direction: column;  /* Al cambiar a columna, los elementos se apilan verticalmente y cambia la orientacion de justify-content y align-items*/
+    justify-content: flex-start;  /* Valor por defecto, se agrega para que quede visible */
+    align-items: flex-end;  /* Alinea elementos al lado derecho del contenedor */
+    padding-right: 3rem;
+    padding: 1rem;
+
+    h1 {
+        text-shadow: 2px 2px 1px rgba(0,0,0,0.9);  /* Agrega un efecto de sombra al texto para mejorar la legibilidad */
+    }
+
+    p {
+        color: var(--text-dark);
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.8);  /* Agrega un efecto de sombra al texto para mejorar la legibilidad */
+        font-size: 1.2rem;  /* Ajusta el tamaño de fuente para mejorar la legibilidad */
+        line-height: 1.5;  /* Ajusta la altura de línea para mejorar la legibilidad */
+        letter-spacing: 0.25rem;  /* Agrega un espaciado entre letras para mejorar la legibilidad */
+        text-shadow: 1.5px 1.5px 1px rgba(255,255,255,0.8);  /* Agrega un efecto de sombra al texto para mejorar la legibilidad */
+    }
+}
+
+.container-product {  /* Contenedor principal para las tarjetas de productos */
     width: 100%;
     text-align: center;
     background-color: var(--bg-primary);
@@ -7,44 +33,49 @@
 
 .product-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-    padding: 1.5rem;
-    max-width: 1400px;
+    grid-template-columns: repeat(4, 1fr);  /* Crea una grilla de 4 columnas para mostrar los productos */
+    gap: 2rem;  /* Espacio entre las tarjetas de producto */
+    padding: 1.5rem;  /* Agrega un espaciado interno alrededor de la grilla */
+    max-width: 1400px;  /* Limita el ancho máximo de la grilla para que no se estire demasiado en pantallas grandes */
     margin: 0 auto;
 }
 
-.description {
-    padding: 1rem;
-}
-
 .product-img {
+    padding-top: 1.5rem;  /* Agrega un espaciado superior a la imagen del producto */
     width: 100%;
-    height: 220px;          /* altura uniforme para que las filas queden parejas */
-    object-fit: contain;    /* "cover" recorta las imágenes de fakestoreapi */
+    height: 220px;  /* Altura uniforme para que las filas queden parejas */
+    object-fit: contain;  /* "cover" recorta las imágenes de fakestoreapi */
 }
 
-#load-more {
-    margin: 1rem 0 2rem;
-    padding: 10px 20px;
+#load-more {  /* Botón para cargar más productos */
+    display: block;
+    margin: 2rem auto;  /* Centra el botón horizontalmente y agrega un margen superior e inferior */
+    padding: 10px 20px;  /* Espaciado interno del botón */
+    font-size: 16px;  /* Tamaño de fuente del texto del botón */
+    border-radius: 10px;  /* Bordes redondeados para un aspecto más moderno */
+    background-color: var(--accent-color);  /* Color de fondo del botón */
+    color: var(--text-primary);  /* Color del texto del botón */
+    border: 1px solid var(--border-accent);  /* Borde del botón */
+    cursor: pointer;  /* Cambia el cursor al pasar sobre el botón para indicar que es interactivo */
+    transition: background-color 0.3s ease, color 0.3s ease;  /* Transición suave para cambios de color al pasar el mouse */
 }
 
 .product-card {
+    display: flex;
+    flex-direction: column;  /* Alinea los elementos de la tarjeta en una columna */
     border: 0.2rem solid;
     border-radius: 10px;
     border-color: var(--border-accent);
     width: 100%;
-    overflow: hidden;
+    overflow: hidden;  /* Evita que el contenido se desborde del contenedor de la tarjeta */
     background-color: var(--bg-primary);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;  /* Transición suave para el efecto de hover */
 }
 
-.product-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(80, 200, 120, 0.35);
-}
-
-.product-content {
+.product-content {  /* Contenedor para el contenido de la tarjeta de producto */
+    display: flex;
+    flex-direction: column;  /* Alinea los elementos de contenido en una columna */
+    flex: 1;  /* Permite que el contenedor de contenido ocupe todo el espacio disponible dentro de la tarjeta */
     text-align: left;
     padding: 0.5rem 1rem 1rem;
 }
@@ -55,14 +86,17 @@
     margin-top: 0.5rem;
 }
 
-.product-description {
+.product-description {  /* Contenedor para la descripción del producto */
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-top: 0.5rem;
     display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: 1.7;
+    -webkit-box-orient: vertical;  /* Establece la orientación del contenedor como vertical */
+    -webkit-line-clamp: 3;  /* Limita la descripción a 3 líneas de texto */
+    line-clamp: 3;  /* Limita la descripción a 3 líneas de texto */
+    overflow: hidden;  /* Oculta el contenido que exceda el límite de líneas */
+    text-overflow: ellipsis;  /* Agrega puntos suspensivos al final del texto si se corta */
+    line-height: 1.7;  /* Ajusta la altura de línea para mejorar la legibilidad */
 }
 
 .product-button {
@@ -73,17 +107,61 @@
     font-family: var(--font-family-text);
     background: var(--accent-color);
     color: var(--text-primary);
-    box-shadow: rgb(0, 0, 0) 5px 5px 15px 5px;
+    box-shadow: rgb(0, 0, 0) 5px 5px 15px 5px;  /* Agrega una sombra al botón para darle un efecto de profundidad */
     border: var(--border-accent);
-    display: inline-block;
+    display: inline-block;  /* Permite que el botón se comporte como un elemento en línea, pero manteniendo las propiedades de bloque */
     cursor: pointer;
 }
 
-.product-footer {
+.product-footer {  /* Contenedor para el pie de la tarjeta de producto, que incluye el precio y el botón de acción */
+    display: flex;
+    justify-content: space-between;  /* Distribuye el espacio entre el precio y el botón */
+    align-items: center;  /* Alinea verticalmente el precio y el botón */
+    padding: 0.5rem 1rem 1rem;
     text-align: center;
+    margin-top: auto;  /* Empuja el pie de la tarjeta hacia la parte inferior del contenedor */
 }
 
 .product-price {
     margin: 0.75rem 0;
     color: var(--text-primary);
+}
+
+@media (hover: hover) {  /* Aplica estilos solo a dispositivos que soportan hover (como computadoras de escritorio) */
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(80, 200, 120, 0.35);
+    }
+}
+
+/**********************************************************************************************************************************/
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .product-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .product-container {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1rem;
+    }
+
+    .product-card {
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;  /* Evita tarjetas gigantes en pantallas anchas de 1 columna */
+    }
+
+    .product-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .description p {
+        font-size: 1rem;
+        letter-spacing: 0.1rem;
+    }
 }

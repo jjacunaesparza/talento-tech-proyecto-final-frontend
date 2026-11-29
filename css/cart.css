@@ -1,3 +1,7 @@
+/* ------------------------------------------------------------------------------------------------------------------- */
+/* Archivo de estilos para el carrito de compras y su pagina overlay                                                   */
+/* ------------------------------------------------------------------------------------------------------------------- */
+
 .cart-overlay {
     position: fixed;
     top: 0;
@@ -5,6 +9,7 @@
     width: 25vw;
     min-width: 320px;
     height: 100vh;
+    height: 100dvh;  /* Para navegadores que soportan unidades dinámicas de viewport */
     background-color: var(--bg-header);
     border-left: 2px solid var(--border-accent);
     color: var(--text-primary);
@@ -100,5 +105,16 @@
 
     .clear-cart-btn:hover {
         background-color: var(--bg-active);
+    }
+}
+
+/**********************************************************************************************************************************/
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cart-overlay {
+        width: 100%;
+        min-width: 0;
+        right: -110%;   /* Asegura que el overlay esté completamente fuera de la pantalla en dispositivos pequeños */
     }
 }

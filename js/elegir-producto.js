@@ -1,6 +1,6 @@
-// *******************************************************************************************************************
+// -------------------------------------------------------------------------------------------------------------------
 // Este modulo maneja la eleccion de productos y su almacenamiento en el carrito de compras usando localStorage
-// *******************************************************************************************************************
+// -------------------------------------------------------------------------------------------------------------------
 
 const cantProd = JSON.parse(localStorage.getItem("productCount")) || 0;
 const articles = JSON.parse(localStorage.getItem('shoppingCart')) || [];
@@ -37,6 +37,7 @@ fetch('https://fakestoreapi.com/products')
                     <img class="product-img" src="${producto.image}" alt="${producto.title}">
                     <div class="product-content">
                         <h3 class="product-title">${producto.title}</h3>
+                        <p class="product-description">${producto.description}</p>
                         <div class="product-footer">
                             <p class="product-price">Precio: $${producto.price}</p>
                             <button class="product-button" data-id="${producto.id}">Añadir al carrito</button>
